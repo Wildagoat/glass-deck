@@ -20,14 +20,18 @@ part, so prove the optics **ugly first**, then make it wearable, then shrink it,
 confirm it matches the ~25 deg prediction in [OPTICS.md](OPTICS.md).
 
 ### Bill of materials
-| Item | Spec | Notes |
-|------|------|-------|
-| OLED | 0.96" SSD1306, 128x64, I2C | white or green; emissive |
-| Driver board | Arduino Uno R3 (COM5, on hand) | just draws text for M1; ESP32 comes at M4 |
-| Lens | plano-convex / aspheric, **f ~ 45-50 mm**, ~25 mm dia | a Google Cardboard lens works great |
-| Combiner | 50/50 plate beamsplitter, ~25-30 mm | ultra-cheap first look: glass slide + window film |
-| Rig | optical breadboard / lab clamps / helping-hands, or a printed rail + sleds | must allow fine, lockable focus travel (~mm) |
-| Metrology | calipers + ruler | to set `o` and measure image size/FOV |
+| Item | Spec | Amazon | Notes |
+|------|------|--------|-------|
+| OLED | 0.96" SSD1306, 128x64, I2C | [search](https://www.amazon.com/s?k=ssd1306+0.96+inch+oled+i2c+128x64) | white or green; emissive |
+| Driver board | Arduino Uno R3 (COM5, on hand) | — (on hand) | just draws text for M1; ESP32 comes at M4 |
+| Lens | plano-convex / aspheric, **f ~ 45-50 mm**, ~25 mm dia | [search](https://www.amazon.com/s?k=google+cardboard+replacement+lens+25mm) | a Google Cardboard replacement lens (~25 mm dia, ~45 mm fl) works great |
+| Combiner | 50/50 plate beamsplitter, ~25-30 mm | [search](https://www.amazon.com/s?k=50+50+beam+splitter+plate+glass) | ultra-cheap first look: glass slide + window film |
+| Rig | optical breadboard / lab clamps / helping-hands, or a printed rail + sleds | [search](https://www.amazon.com/s?k=helping+hands+soldering+third+hand+tool) | must allow fine, lockable focus travel (~mm); helping-hands is the cheap route, or print a rail |
+| Metrology | calipers + ruler | [search](https://www.amazon.com/s?k=digital+caliper+6+inch) | to set `o` and measure image size/FOV |
+
+> Links are **Amazon search queries**, not fixed listings — they resolve to current products at
+> current prices/stock. Check the spec column before buying (especially the lens focal length and
+> the OLED being SSD1306/I2C, not SH1106/SPI). The Uno is already on hand.
 
 ### Build steps
 1. Mount OLED, lens, and combiner in a line on the rig: **OLED -> lens -> combiner(45 deg) -> eye**,
