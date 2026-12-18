@@ -31,6 +31,7 @@ That boundary is also what makes it a strong, honest portfolio piece.
 ## Status
 Design phase. Optics spec locked for the bench rig; first build milestone is a clamped bench
 prototype that puts sharp, focused text in mid-air. See [docs/MILESTONES.md](docs/MILESTONES.md).
+The M1 mock-HUD firmware is written ([bench/](bench/README.md)); the optics parts are next.
 
 ### Locked so far
 - Monocular, **left eye**, upper-corner **glance HUD** (central vision stays clear)
@@ -50,4 +51,9 @@ glass-deck/
     ARCHITECTURE.md      <- two-device split, BLE link, gesture->intent->command, safety
     OPTICS.md            <- monocular left-eye optical design + bench math
     MILESTONES.md        <- staged roadmap + Milestone 1 bench BOM & success criteria
+  cad/
+    README.md            <- mockup CAD: glasses, gauntlet, M1 bench rig (FreeCAD + STEP + renders)
+  bench/
+    README.md            <- M1 wiring, libraries, flashing (Uno R3 on COM5)
+    glass_deck_hud_m1/   <- M1 mock-HUD sketch for the 0.96" SSD1306
 ```

@@ -10,3 +10,7 @@ desktop.ini
 .DS_Store
 *.swp
 .vscode/
+
+# FreeCAD backups
+*.FCBak
+__pycache__/
