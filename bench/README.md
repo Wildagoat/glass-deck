@@ -35,6 +35,18 @@ arduino-cli upload  --fqbn arduino:avr:uno -p COM5 glass_deck_hud_m1
 A title row (`ROBOT 02` left, `ARMED` right), a divider, and four menu items (`SPIN / PATROL /
 RETURN / HALT`). The `>` caret blinks and the selection auto-cycles every ~1.2 s.
 
+**Looking at the bare OLED, the text reads backwards — that's on purpose.** The combiner reflects
+the display once, which mirrors it; the sketch pre-mirrors it so it reads correctly *through the
+combiner*. Which axis flips depends on how the light path is folded:
+
+| Fold at the combiner | Set in the sketch |
+|----------------------|-------------------|
+| sideways (display beside the eye line — typical bench layout) | `MIRROR_X 1`, `MIRROR_Y 0` (default) |
+| up/down (display above, pointing down — the brow mount from M2 on) | `MIRROR_X 0`, `MIRROR_Y 1` |
+| no combiner (looking at the OLED straight on) | both `0` |
+
+If the text still reads wrong through the combiner, flip the other flag and re-upload.
+
 ## Then: the optics
 Mount OLED -> lens -> combiner per [../docs/OPTICS.md](../docs/OPTICS.md), set the display ~48.8 mm
 from an f=50 mm lens, and adjust in fractions of a mm until the menu is sharp at ~1-2 m. Success

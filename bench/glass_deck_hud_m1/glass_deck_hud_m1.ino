@@ -30,6 +30,17 @@
 #define OLED_RESET   -1       // share the Arduino reset line
 #define OLED_ADDR    0x3C     // if the screen stays blank, try 0x3D and re-upload
 
+// --- combiner mirror fix ---
+// The beamsplitter reflects the display once, so the HUD reads mirrored through
+// it (the magnifier lens does NOT flip it back). Pre-mirror to match the fold:
+//   combiner folds the path sideways (typical bench)  -> MIRROR_X 1, MIRROR_Y 0
+//   combiner folds it up/down (brow mount, M2 on)     -> MIRROR_X 0, MIRROR_Y 1
+//   no combiner (looking at the OLED directly)        -> both 0
+// Both at 1 = rotated 180 deg, not a mirror. Done in the SSD1306 itself, so
+// the drawing code below never changes. Wrong through the combiner? Swap them.
+#define MIRROR_X 1
+#define MIRROR_Y 0
+
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
 // --- mock menu content (stand-in for what the gauntlet will send over BLE) ---
@@ -79,6 +90,10 @@ void setup() {
   if (!display.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR)) {
     for (;;) {}  // halt: blank screen => wrong address (try 0x3D) or wiring
   }
+  // Adafruit's begin() sets column remap 0xA1 and row scan 0xC8 (normal view).
+  // Sending the other value of each flips that axis in hardware.
+  display.ssd1306_command(MIRROR_X ? SSD1306_SEGREMAP : (SSD1306_SEGREMAP | 0x1));
+  display.ssd1306_command(MIRROR_Y ? SSD1306_COMSCANINC : SSD1306_COMSCANDEC);
   display.clearDisplay();
   display.display();
   lastStep = millis();

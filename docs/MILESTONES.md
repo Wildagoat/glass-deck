@@ -51,8 +51,9 @@ confirm it matches the ~25 deg prediction in [OPTICS.md](OPTICS.md).
 
 ### Firmware note (M1)
 All the Uno needs to do is render large text / a static mock menu on the SSD1306 (Adafruit SSD1306
-+ GFX, or U8g2). No radios yet. A starter sketch can be added under a future `bench/` folder —
-ask and I'll write it.
++ GFX). No radios yet. The sketch is in [`bench/`](../bench/README.md), with wiring and flashing
+steps. It pre-mirrors the text (`MIRROR_X` / `MIRROR_Y`) so it reads correctly after the
+combiner's reflection — set the flag to match how your rig folds the light path.
 
 ## Notes carried forward
 - Keep the **rigid optical block** idea from M2 onward: display + lens + combiner as one part.
